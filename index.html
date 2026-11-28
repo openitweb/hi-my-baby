@@ -1,167 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#180811">
-<title>Hi My Baby!</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160813">
+<title>HI MY BABY! ❤️</title>
 <style>
-:root{--brown:#68270f;--cream:#fffaf5}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,"Trebuchet MS",sans-serif}
-body{background:#160811;color:white;overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0}
-#app{min-height:100svh;position:relative;isolation:isolate;overflow:hidden}
-#app.dark{background:
- radial-gradient(ellipse at 50% 100%,rgba(255,116,181,.48),transparent 47%),
- radial-gradient(ellipse at 12% 75%,rgba(255,71,151,.25),transparent 35%),
- linear-gradient(180deg,#09050c 0%,#24101d 65%,#5b2340 100%)}
-#app.paper{background:#f4f1eb;color:#17120f}
-#app:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;
- background-image:radial-gradient(2px 2px at 10% 20%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 14%,#ffd7ed 98%,transparent),radial-gradient(1.5px 1.5px at 42% 52%,#fff 98%,transparent),radial-gradient(2px 2px at 88% 68%,#ffd9ef 98%,transparent),radial-gradient(1px 1px at 24% 83%,#fff 98%,transparent);
- background-size:170px 160px,220px 200px,130px 190px,190px 170px,150px 180px;animation:twinkle 3s ease-in-out infinite alternate}
-#app.paper:before{opacity:.12;background-image:radial-gradient(#9d9389 .6px,transparent .8px);background-size:4px 4px;animation:none}
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
-.sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.sparkles i{position:absolute;bottom:-20px;width:3px;height:3px;border-radius:50%;background:#ffe7f5;box-shadow:0 0 8px 3px #ff9dcf;animation:rise linear infinite}
-@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
-.screen{width:min(100%,520px);min-height:100svh;margin:auto;padding:38px 24px 30px;display:none;position:relative;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.screen.active{display:flex;animation:appear .55s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.cat{font-size:clamp(100px,28vw,150px);line-height:1.2;filter:drop-shadow(0 7px 3px #0005);animation:bob 2.2s ease-in-out infinite}
-.cat.sad{animation:shake 2.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-h1{font-size:clamp(24px,6vw,32px);margin:16px 0 6px;font-weight:900;text-shadow:0 2px 4px #0008}
-.subtitle{font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;margin:0 0 25px}
-.actions{display:flex;gap:28px;justify-content:center;margin-top:8px}
-.round{width:58px;height:58px;border-radius:50%;background:var(--brown);color:white;font-size:36px;font-weight:bold;display:grid;place-items:center;box-shadow:0 5px 12px #0005;transition:transform .18s,filter .18s}
-.round:hover{transform:scale(1.1);filter:brightness(1.2)}
-.round:active{transform:scale(.92)}
-.back{font-size:29px;width:58px;height:58px}
-.smallnote{font-size:11px;opacity:.85;margin-top:15px}
-.flowers{font-size:clamp(130px,36vw,190px);line-height:1.2;filter:drop-shadow(0 10px 8px #0005);animation:bob 3s ease-in-out infinite}
-.envelope{font-size:50px;display:inline-block;animation:bob 1.7s ease-in-out infinite;cursor:pointer;margin-top:8px}
-.paper-screen{align-items:stretch;text-align:left;justify-content:space-between;padding:42px 26px 28px;min-height:100svh}
-.paper-content{font-family:"Trebuchet MS",Arial,sans-serif;font-size:clamp(15px,4vw,17px);line-height:1.32;font-weight:800;white-space:pre-line}
-.paper-content h2{font-size:18px;margin:0 0 12px;font-weight:900}
-.paper-content p{margin:0 0 17px}
-.page-footer{display:flex;justify-content:flex-end;margin-top:16px}
-.paper .round{width:48px;height:48px;font-size:28px}
-.music{position:fixed;right:14px;top:14px;z-index:5;background:#68270f;color:white;border-radius:30px;padding:9px 13px;font-size:12px;box-shadow:0 3px 10px #0004}
-@media(min-width:600px){.screen{min-height:100vh}.paper-content{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+html,body{margin:0;width:100%;height:100%;background:#160813}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#app{position:relative;width:min(100vw,56.269vh);height:min(100dvh,177.72vw);aspect-ratio:736/1308;overflow:hidden;background:#160813}
+.screen{position:absolute;inset:0;display:none}
+.screen.active{display:block}
+.screen img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.hit{position:absolute;display:block;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hit:focus-visible{outline:3px dashed #fff;outline-offset:3px}
+/* Transparent tap areas sit directly over the original buttons/envelope. */
+#welcome .no{left:24.2%;top:66.2%;width:19.2%;height:10.6%;border-radius:50%}
+#welcome .yes{left:56.7%;top:66.2%;width:19.2%;height:10.6%;border-radius:50%}
+#no .back{left:43.7%;top:66.6%;width:16.5%;height:10.5%;border-radius:50%}
+#flowers .envelope{left:56.2%;top:59.7%;width:22.5%;height:11.5%;transform:rotate(-5deg)}
+.letter .next{left:72.1%;top:90.3%;width:15.3%;height:7.8%;border-radius:50%}
+#musicStatus{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:10;color:#fff9;font:11px Arial,sans-serif;pointer-events:none;text-shadow:0 1px 4px #000}
+@media (min-aspect-ratio:736/1308){#app{height:100dvh;width:auto}}
 </style>
 </head>
 <body>
-<div id="app" class="dark">
-  <div class="sparkles" id="sparkles"></div>
-  <button class="music" id="musicBtn" type="button" aria-label="Play music">♫ Music</button>
-
+<main id="app" aria-label="Interactive HI MY BABY surprise">
   <section class="screen active" id="welcome">
-    <div class="cat" aria-label="cute cat">🐱</div>
-    <h1>HI MY BABY!</h1>
-    <p class="subtitle">WOULD YOU LIKE TO SEE YOUR GIFT?</p>
-    <div class="actions">
-      <button class="round" id="noBtn" aria-label="No">×</button>
-      <button class="round" id="yesBtn" aria-label="Yes">✓</button>
-    </div>
+    <img src="welcome.jpg" alt="Original welcome screen with cat sticker and X and check buttons">
+    <button class="hit no" type="button" aria-label="No"></button>
+    <button class="hit yes" type="button" aria-label="Yes"></button>
   </section>
 
-  <section class="screen" id="nope">
-    <div class="cat sad">😿</div>
-    <h1>OH NO!</h1>
-    <p class="subtitle">HARAP TULOY LANG, BALIK KA NA</p>
-    <button class="round back" data-go="welcome" aria-label="Back">≪</button>
+  <section class="screen" id="no">
+    <img src="no.jpg" alt="Original crying cat screen">
+    <button class="hit back" type="button" aria-label="Go back"></button>
   </section>
 
-  <section class="screen" id="gift">
-    <h1 style="font-family:Georgia,serif">Flowers for you my love</h1>
-    <p class="subtitle">CLICK THE ENVELOPE</p>
-    <div class="flowers" aria-label="Bouquet of red roses">💐</div>
-    <button class="envelope" id="openLetter" aria-label="Open letter">💌</button>
+  <section class="screen" id="flowers">
+    <img src="flowers.jpg" alt="Original bouquet of red roses and envelope">
+    <button class="hit envelope" type="button" aria-label="Open envelope and read the message"></button>
   </section>
 
-  <section class="screen paper-screen" id="letter1">
-    <div class="paper-content">
-      <h2>HI LOVE!</h2>
-      <p>i want to sincerely apologize for the things i said that hurt you. i know my words made you feel like i was comparing you to another girl, and i'm truly sorry for making you feel that way. i want you to know that it was never my intention to compare you to anyone. i just failed to think carefully about what i was saying before letting the words come out of my mouth, and i hate that my carelessness ended up hurting the person i love the most.</p>
-      <p>i know that being compared to others is something you've experienced before, especially with your relatives. i understand that those experiences have hurt you deeply, and you never expected to feel that same kind of pain from me. knowing that i made you feel that way breaks my heart because i should have been more considerate of your feelings. you never deserved to experience that, especially from the person you trust and expect to understand you.</p>
-    </div>
-    <div class="page-footer"><button class="round" data-next="letter2" aria-label="Next">»</button></div>
+  <section class="screen letter" id="letter1">
+    <img src="letter1.jpg" alt="Original apology message, page 1">
+    <button class="hit next" type="button" aria-label="Next page"></button>
   </section>
-
-  <section class="screen paper-screen" id="letter2">
-    <div class="paper-content">
-      <p>i want you to understand that you are the only girl i want to be with. i'm not searching for someone better than you, and i don't wish you were anything like another girl. you are exactly the girl i want. i don't need to find someone else because my heart is already certain about you. you are the person i genuinely want to share my life with. i don't see you as someone who needs to compete with other girls because you never have to prove that you're enough for me.</p>
-      <p>honestly, i'm also disappointed and upset with myself because i became one of the reasons you felt that kind of pain again. it hurts knowing that my own words made you question something you should never have to question. all i've ever wanted is to make you feel loved, appreciated, and secure in our relationship. i wish i had been more careful with my words because your feelings deserve consideration, not carelessness.</p>
-    </div>
-    <div class="page-footer"><button class="round" data-next="letter3" aria-label="Next">»</button></div>
+  <section class="screen letter" id="letter2">
+    <img src="letter2.jpg" alt="Original apology message, page 2">
+    <button class="hit next" type="button" aria-label="Next page"></button>
   </section>
-
-  <section class="screen paper-screen" id="letter3">
-    <div class="paper-content">
-      <p>i promise to be more mindful of what i say and how my words might affect you. i never want you to feel like you have to compete with another girl or prove your worth to me. i don't want you to question your place in my life because of something i said without thinking. i never want to make you feel compared to anyone again.</p>
-      <p>i'm genuinely sorry, my baby. i know that an apology won't immediately erase the hurt i've caused, and i don't expect you to forget everything just because i've said sorry. i just hope that, through my actions, i can show you how sincere i am and how much i value you. i want to be more careful with your heart because the last thing i ever want is to become another reason for your insecurities or pain.</p>
-    </div>
-    <div class="page-footer"><button class="round" data-next="letter4" aria-label="Next">»</button></div>
+  <section class="screen letter" id="letter3">
+    <img src="letter3.jpg" alt="Original apology message, page 3">
+    <button class="hit next" type="button" aria-label="Next page"></button>
   </section>
-
-  <section class="screen paper-screen" id="letter4">
-    <div class="paper-content">
-      <p>please remember that you're the girl i want, the girl i choose, and the girl i want to be with. i'm not wishing for someone better because there is no one else i'm looking for. i want you, and i want to keep choosing you. i'm so sorry for hurting you, mahal. you deserve to feel appreciated, respected, and loved without ever having to compare yourself to anyone. i love you so much, my baby, and i'll do my best to make sure my actions reflect that.</p>
-    </div>
-    <div class="page-footer"><button class="round" data-next="welcome" aria-label="Start again">↻</button></div>
+  <section class="screen letter" id="letter4">
+    <img src="letter4.jpg" alt="Original apology message, page 4">
+    <button class="hit next" type="button" aria-label="Next page"></button>
   </section>
-</div>
+  <section class="screen letter" id="letter5">
+    <img src="letter5.jpg" alt="Original apology message, final page">
+    <button class="hit next" type="button" aria-label="Return to beginning"></button>
+  </section>
+</main>
 
-<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<audio id="messageMusic" src="music.mp3" preload="auto" loop></audio>
+<div id="musicStatus" aria-live="polite"></div>
 
 <script>
-const app=document.getElementById('app');
-const screens=[...document.querySelectorAll('.screen')];
-function show(id){
-  screens.forEach(s=>s.classList.toggle('active',s.id===id));
-  const paper=id.startsWith('letter');
-  app.classList.toggle('paper',paper);
-  app.classList.toggle('dark',!paper);
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.getElementById('yesBtn').addEventListener('click',()=>show('gift'));
-document.getElementById('noBtn').addEventListener('click',()=>show('nope'));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-document.getElementById('openLetter').addEventListener('click',()=>show('letter1'));
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
+const screenIds = ["welcome","no","flowers","letter1","letter2","letter3","letter4","letter5"];
+const screens = screenIds.map(id => document.getElementById(id));
+const music = document.getElementById("messageMusic");
+const status = document.getElementById("musicStatus");
+let current = 0;
 
-// Twinkling floating particles
-const sparkles=document.getElementById('sparkles');
-for(let i=0;i<42;i++){
-  const dot=document.createElement('i');
-  dot.style.left=(Math.random()*100)+'%';
-  dot.style.animationDuration=(5+Math.random()*8)+'s';
-  dot.style.animationDelay=(-Math.random()*12)+'s';
-  dot.style.opacity=(.3+Math.random()*.7);
-  sparkles.appendChild(dot);
+function showScreen(index) {
+  current = index;
+  screens.forEach((screen, i) => screen.classList.toggle("active", i === index));
 }
-
-// Music starts after the visitor taps a button (browser autoplay restriction).
-const musicBtn=document.getElementById('musicBtn');
-const audio=document.getElementById('bgMusic');
-async function startMusic(){
-  try{
-    await audio.play();
-    musicBtn.textContent='♫ Pause';
-  }catch(e){
-    musicBtn.textContent='♫ Play music';
+function stopMessageMusic() {
+  music.pause();
+  music.currentTime = 0;
+  status.textContent = "";
+}
+async function startMessageMusic() {
+  // Called directly from the envelope tap, so mobile browsers allow playback.
+  try {
+    await music.play();
+    status.textContent = "♫";
+  } catch (error) {
+    status.textContent = "Tap to play music";
   }
 }
-musicBtn.addEventListener('click',async()=>{
-  if(audio.paused){await startMusic();}
-  else{audio.pause();musicBtn.textContent='♫ Music';}
+
+document.querySelector("#welcome .no").addEventListener("click", () => showScreen(1));
+document.querySelector("#welcome .yes").addEventListener("click", () => showScreen(2));
+document.querySelector("#no .back").addEventListener("click", () => showScreen(0));
+document.querySelector("#flowers .envelope").addEventListener("click", async () => {
+  showScreen(3);
+  await startMessageMusic();
 });
-// Start music on the first meaningful interaction with the page.
-document.getElementById('yesBtn').addEventListener('click',startMusic,{once:true});
-document.getElementById('noBtn').addEventListener('click',startMusic,{once:true});
+
+document.querySelectorAll(".letter .next").forEach((button, pageIndex) => {
+  button.addEventListener("click", () => {
+    if (pageIndex === 4) {
+      stopMessageMusic();
+      showScreen(0);
+    } else {
+      showScreen(3 + pageIndex + 1);
+    }
+  });
+});
 </script>
 </body>
 </html>
